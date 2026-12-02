@@ -1,0 +1,56 @@
+/* ==========================================================
+   Charte GIEEBI GABON — modifier les couleurs ici uniquement.
+   ========================================================== */
+:root {
+  /* Couleurs du logo */
+  --blue: #1f3792; /* bleu roi : titres, bandes pleines */
+  --blue-dark: #13235f; /* survols, ombres colorées */
+  --red: #d2393a; /* rouge éclair : actions, points */
+  --red-dark: #a92b2c;
+  --silver: #c8d0d8; /* argent du toit */
+  --silver-light: #e6eaf0;
+
+  /* Fonds et textes */
+  --bg: #ffffff;
+  --bg-alt: #f3f5fa;
+  --ink: #0d1638;
+  --ink-soft: #5b6585;
+  --on-blue: #ffffff;
+
+  /* Métiers (foudre et accents de la page Services) */
+  --eau: #0b5fc4;
+  --elec: #d2393a;
+  --elec-orange: #ff8a3d;
+  --gc: #1f3792;
+
+  /* Or (poutre du formulaire de contact) */
+  --gold: #d4a017;
+  --gold-light: #f6d365;
+  --gold-dark: #a97a0c;
+
+  /* Lignes, ombres */
+  --line: rgba(31, 55, 146, 0.13);
+  --line-strong: rgba(31, 55, 146, 0.24);
+  --grid-line: rgba(31, 55, 146, 0.05);
+  --shadow: 0 1px 2px rgba(19, 35, 95, 0.05), 0 12px 32px -12px rgba(19, 35, 95, 0.18);
+  --shadow-lg: 0 2px 4px rgba(19, 35, 95, 0.05), 0 30px 60px -20px rgba(19, 35, 95, 0.3);
+
+  /* Typographies */
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-brand:
+    "Abril Fatface", "Bodoni Moda", Georgia, "Times New Roman", serif; /* police du nom dans le logo */
+
+  /* Rayons, espacements */
+  --radius: 22px;
+  --radius-sm: 14px;
+  --radius-pill: 999px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --container: 1320px;
+  --section-y: clamp(80px, 11vw, 160px);
+  --grid-step: 56px;
+
+  /* Mouvement */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.87, 0, 0.13, 1);
+}

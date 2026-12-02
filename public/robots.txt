@@ -1,0 +1,7 @@
+# GIEEBI GABON — https://www.gieebi.com
+# Toutes les pages publiques sont indexables. Les ressources CSS / JS restent accessibles.
+User-agent: *
+Allow: /
+Disallow: /404
+
+Sitemap: https://www.gieebi.com/sitemap.xml

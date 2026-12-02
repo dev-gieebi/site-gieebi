@@ -1,0 +1,74 @@
+# Hébergement Apache / LiteSpeed (N0C) : pages pré-rendues + 404 stylée
+Options -MultiViews -Indexes
+DirectorySlash On
+DirectoryIndex index.html
+ErrorDocument 404 /404/index.html
+ServerSignature Off
+
+# F-11 : charset explicite dans le Content-Type
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .txt .xml .json .svg
+
+# F-01 : forcer HTTPS (301)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # F-02 : HSTS (ignoré par les navigateurs tant que la réponse est en HTTP).
+  # includeSubDomains / preload volontairement absents : à ajouter seulement
+  # quand TOUS les sous-domaines de gieebi.com servent correctement en HTTPS.
+  Header always set Strict-Transport-Security "max-age=31536000"
+
+  # F-05 : anti-clickjacking
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # F-06
+  Header always set X-Content-Type-Options "nosniff"
+  # F-07
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # F-08
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+  # F-04 : CSP appliquée, compatible avec les scripts en ligne de React Router
+  # (hydratation). Elle bloque déjà : plugins, ressources tierces, <base>,
+  # formulaires externes et l'intégration en iframe.
+  # Services tiers autorisés (et seulement eux) :
+  #   - EmailJS            : envoi des formulaires        → connect-src api.emailjs.com
+  #   - Google reCAPTCHA   : case anti-robot (iframe)      → script/frame google.com + gstatic.com
+  #   - Google Analytics 4 : après consentement uniquement → googletagmanager.com + google-analytics.com
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.google.com https://www.gstatic.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.gstatic.com https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self' data:; connect-src 'self' https://api.emailjs.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.google.com https://recaptcha.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+  # Version cible plus stricte, observée sans blocage (console du navigateur)
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' https://www.google.com https://www.gstatic.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.gstatic.com https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self' data:; connect-src 'self' https://api.emailjs.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.google.com https://recaptcha.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+
+  # F-09 : réduire la divulgation (Server: LiteSpeed n'est pas modifiable via .htaccess)
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+  Header always unset X-Tuned-By
+  Header unset X-Tuned-By
+
+  # F-12 : HTML toujours revalidé ; assets hachés en cache long
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml text/xml text/plain application/json
+</IfModule>

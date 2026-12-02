@@ -1,0 +1,122 @@
+.phero {
+  position: relative;
+  min-height: min(88svh, 860px);
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(140px, 16vw, 200px) 0 clamp(70px, 8vw, 110px);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 55% 60% at 80% 30%, rgba(91, 140, 255, 0.08), transparent 70%), transparent;
+}
+.phero__hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.phero__num {
+  position: absolute;
+  right: clamp(-10px, 2vw, 40px);
+  top: clamp(90px, 12vw, 140px);
+  font-weight: 900;
+  font-size: clamp(170px, 32vw, 480px);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(31, 55, 146, 0.16);
+  pointer-events: none;
+  user-select: none;
+}
+.phero__inner {
+  position: relative;
+}
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 26px;
+}
+.breadcrumb li + li::before {
+  content: "/";
+  margin-right: 8px;
+  color: var(--red);
+}
+.breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -14px;
+}
+.breadcrumb a:hover {
+  color: var(--blue);
+}
+.phero__title {
+  max-width: 16ch;
+  font-weight: 900;
+  font-size: clamp(42px, 7.4vw, 116px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: var(--blue);
+  text-wrap: balance;
+}
+.phero__intro {
+  margin-top: clamp(24px, 3vw, 36px);
+  max-width: 62ch;
+  font-size: clamp(17px, 0.6vw + 15px, 21px);
+  color: var(--ink-soft);
+}
+
+/* ---------- 404 ---------- */
+.nf {
+  min-height: 100svh;
+  align-items: center;
+}
+.nf__inner {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+}
+.nf__code {
+  display: flex;
+  font-weight: 900;
+  font-size: clamp(110px, 20vw, 300px);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  color: var(--blue);
+  perspective: 700px;
+  overflow: hidden;
+  padding: 0.04em 0.04em 0;
+}
+.nf__digit {
+  display: inline-block;
+}
+.nf__digit:nth-child(2) {
+  color: var(--red);
+}
+.nf__text {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+.nf .phero__title {
+  font-size: clamp(32px, 4.4vw, 64px);
+}
+.nf .phero__intro {
+  margin-top: 0;
+}
+@media (max-width: 760px) {
+  .nf__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nf__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}

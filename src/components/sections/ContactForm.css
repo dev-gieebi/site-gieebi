@@ -1,0 +1,587 @@
+/* ---------- Cartes de contact ---------- */
+.contact-cards {
+  padding-top: 0;
+}
+.ccards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2vw, 28px);
+}
+.ccard {
+  padding: clamp(26px, 2.6vw, 36px);
+  min-height: 240px;
+}
+.ccard > * {
+  position: relative;
+  z-index: 2;
+}
+.ccard__icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: var(--blue);
+  color: #fff;
+}
+.ccard__title {
+  margin-top: 26px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.ccard__list {
+  margin-top: 10px;
+}
+.ccard__list a,
+.ccard__big {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  color: var(--blue);
+  word-break: break-all;
+}
+.ccard__big {
+  margin-top: 10px;
+}
+.ccard__list a:hover,
+.ccard__big:hover {
+  color: var(--red);
+}
+.ccard__text {
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.ccard__wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 10px;
+  font-weight: 700;
+  color: var(--blue);
+  border-bottom: 2px solid var(--red);
+}
+.ccard__wa:hover {
+  color: var(--red);
+}
+
+/* ---------- Formulaire de devis ---------- */
+.devis__grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+.devis__card {
+  padding: clamp(24px, 3vw, 44px);
+}
+.devis__form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.field--full {
+  grid-column: 1 / -1;
+}
+.field label,
+.field legend {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding: 0;
+  margin-bottom: 8px;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line-strong);
+  background: var(--bg-alt);
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  transition:
+    border-color 0.3s,
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+.field textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(31, 55, 146, 0.12);
+}
+.field [aria-invalid="true"] {
+  border-color: var(--red);
+}
+.field__error,
+.devis__error {
+  font-size: 14px;
+  color: var(--red-dark);
+  font-weight: 500;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.chip {
+  position: relative;
+  cursor: pointer;
+}
+.chip input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--line-strong);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--blue);
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+.chip input:checked + span {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+.chip input:focus-visible + span {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+.devis__success {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding: 20px 0;
+  outline: none;
+}
+.devis__check {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--blue);
+  color: #fff;
+}
+.devis__success h3 {
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  color: var(--blue);
+}
+.devis__success p {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 1080px) {
+  .ccards,
+  .devis__grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .devis__form {
+    grid-template-columns: 1fr;
+  }
+  .devis__form .magnetic,
+  .devis__form .btn {
+    width: 100%;
+  }
+}
+
+/* ==========================================================
+   Deux formulaires (devis / contact) + bouton de bascule
+   ========================================================== */
+.forms {
+  position: relative;
+  overflow: hidden;
+}
+.forms__anchor {
+  position: absolute;
+  top: 0;
+}
+.forms__grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+.forms__intro {
+  position: sticky;
+  top: 120px;
+}
+.forms__intro-text .section-text {
+  margin-bottom: 34px;
+}
+
+/* Bouton de bascule : propose toujours l'autre formulaire. */
+.forms__switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 8px 22px 8px 8px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 16px;
+  color: #fff;
+  box-shadow: 0 16px 34px -16px rgba(19, 35, 95, 0.7);
+  transition:
+    background 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out),
+    transform 0.4s var(--ease-out);
+}
+.forms__switch--to-contact {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold) 45%, var(--gold-dark));
+  color: #3a2a02;
+  box-shadow: 0 16px 34px -16px rgba(169, 122, 12, 0.8);
+}
+.forms__switch--to-devis {
+  background: linear-gradient(135deg, #4fb3ff, var(--eau) 55%, var(--blue));
+}
+.forms__switch:hover {
+  transform: translateY(-2px);
+}
+.forms__switch-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--blue);
+  flex: none;
+}
+.forms__switch--to-contact .forms__switch-icon {
+  color: var(--gold-dark);
+}
+.forms__switch-text {
+  display: inline-block;
+  overflow: hidden;
+  padding-block: 2px;
+}
+.forms__switch-label {
+  display: inline-block;
+}
+.forms__switch-arrows {
+  flex: none;
+  opacity: 0.85;
+  transition: transform 0.5s var(--ease-out);
+}
+.forms__switch:hover .forms__switch-arrows {
+  transform: rotate(180deg);
+}
+
+/* Scène des formulaires et accessoires d'animation */
+.forms__stage {
+  position: relative;
+  min-height: 420px;
+}
+.forms__panel {
+  padding: clamp(24px, 3vw, 44px);
+}
+.forms__panel[hidden] {
+  display: none;
+}
+.forms__panel--devis {
+  border-top: 4px solid var(--eau);
+}
+.forms__panel--contact {
+  border-top: 6px solid var(--gold);
+}
+.fx-drop,
+.fx-ring,
+.fx-beam,
+.fx-cable {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 3;
+}
+.fx-drop {
+  top: 0;
+  left: 50%;
+  margin-left: -20px;
+  filter: drop-shadow(0 8px 10px rgba(11, 95, 196, 0.35));
+}
+.fx-ring {
+  left: 50%;
+  width: 520px;
+  height: 520px;
+  margin: -260px 0 0 -260px;
+  border-radius: 50%;
+  border: 3px solid rgba(79, 179, 255, 0.75);
+  box-shadow:
+    0 0 0 8px rgba(79, 179, 255, 0.12),
+    inset 0 0 30px rgba(79, 179, 255, 0.25);
+}
+/* Poutre métallique dorée (profil en I) suspendue à un câble de grue. */
+.fx-beam {
+  top: -12px;
+  left: -2%;
+  width: 104%;
+  height: 26px;
+  border-radius: 3px;
+  background:
+    radial-gradient(circle at center, rgba(90, 60, 0, 0.55) 0 2.5px, transparent 3px) 0 50% / 38px 100%
+      repeat-x,
+    linear-gradient(
+      180deg,
+      #fff1b8 0%,
+      var(--gold-light) 18%,
+      var(--gold) 50%,
+      var(--gold-dark) 82%,
+      #6e4f06 100%
+    );
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.18),
+    0 14px 24px -10px rgba(110, 79, 6, 0.6);
+}
+.fx-beam::before,
+.fx-beam::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: rgba(110, 79, 6, 0.35);
+}
+.fx-beam::before {
+  top: 5px;
+}
+.fx-beam::after {
+  bottom: 5px;
+}
+.fx-cable {
+  top: -160px;
+  left: 50%;
+  width: 2px;
+  height: 150px;
+  margin-left: -1px;
+  background: linear-gradient(#5b6585, #0d1638);
+  transform-origin: 50% 0;
+}
+.fx-cable::after {
+  /* Crochet de grue */
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border: 3px solid #0d1638;
+  border-top-color: transparent;
+  border-radius: 50%;
+}
+
+/* Liste déroulante */
+.select {
+  position: relative;
+  display: block;
+}
+.select::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -7px;
+  border-right: 2px solid var(--blue);
+  border-bottom: 2px solid var(--blue);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.field select {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 44px 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line-strong);
+  background: var(--bg-alt);
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  appearance: none;
+  cursor: pointer;
+}
+.field select:focus {
+  outline: none;
+  border-color: var(--blue);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(31, 55, 146, 0.12);
+}
+
+/* Champ document (demande d'emploi / de stage) */
+.file-field {
+  overflow: hidden;
+}
+.file-field__label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.field label.file-drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  margin: 0;
+  padding: 10px;
+  border: 2px dashed rgba(212, 160, 23, 0.7);
+  border-radius: var(--radius-sm);
+  background: rgba(246, 211, 101, 0.12);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s;
+}
+.field label.file-drop:hover {
+  background: rgba(246, 211, 101, 0.22);
+  border-color: var(--gold);
+}
+.file-drop__input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.file-drop:focus-within {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+.file-drop__btn {
+  flex: none;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: #3a2a02;
+  font-weight: 700;
+}
+.file-drop__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+.devis__check--gold {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+}
+
+@media (max-width: 1080px) {
+  .forms__grid {
+    grid-template-columns: 1fr;
+  }
+  .forms__intro {
+    position: static;
+  }
+}
+@media (max-width: 640px) {
+  .forms__switch {
+    width: 100%;
+  }
+  .forms__switch-wrap {
+    display: block;
+  }
+  .forms__switch-arrows {
+    margin-left: auto;
+  }
+}
+
+/* ---------- reCAPTCHA ---------- */
+.recaptcha {
+  min-height: 78px;
+}
+@media (max-width: 360px) {
+  .recaptcha {
+    transform: scale(0.88);
+    transform-origin: 0 0;
+  }
+}
+
+/* Activation de reCAPTCHA (consentement « Fonctionnels » refusé ou non donné) */
+.recaptcha-optin {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px dashed rgba(31, 55, 146, 0.35);
+  border-radius: 14px;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.recaptcha-optin a {
+  color: var(--blue);
+  text-decoration: underline;
+}
+.recaptcha-optin__btn {
+  justify-self: start;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 2px solid var(--blue);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--blue);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.recaptcha-optin__btn:hover {
+  background: var(--blue);
+  color: #fff;
+}
+.recaptcha-optin__btn:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}

@@ -1,0 +1,192 @@
+.metiers {
+  position: relative;
+  --accent: var(--blue);
+}
+.metiers[data-active="eau"] {
+  --accent: var(--eau);
+}
+.metiers[data-active="elec"] {
+  --accent: var(--red);
+}
+.metiers__mode {
+  position: fixed;
+  left: clamp(16px, 2.5vw, 28px);
+  bottom: clamp(16px, 2.5vw, 28px);
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--blue);
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.5s var(--ease-out),
+    color 0.4s;
+  pointer-events: none;
+}
+.metiers__mode.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.metiers__mode[data-mode="eau"] {
+  color: var(--eau);
+}
+.metiers__mode[data-mode="elec"] {
+  color: var(--red);
+}
+.metiers__mode[data-mode="eau"] .live-dot,
+.metiers__mode[data-mode="eau"] .live-dot::after {
+  background: var(--eau);
+}
+
+.metier {
+  position: relative;
+  min-height: 90svh;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(80px, 10vw, 140px);
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+.metier:nth-child(odd) {
+  background: rgba(243, 245, 250, 0.72);
+}
+.metier__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(32px, 6vw, 110px);
+  align-items: center;
+}
+.metier__head {
+  position: relative;
+}
+.metier__num {
+  position: absolute;
+  left: -0.04em;
+  top: -0.55em;
+  font-weight: 900;
+  font-size: clamp(140px, 22vw, 340px);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(31, 55, 146, 0.13);
+  pointer-events: none;
+  user-select: none;
+}
+.metier__icon {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 16px 34px -12px rgba(19, 35, 95, 0.55);
+}
+.metier--eau .metier__icon {
+  background: var(--eau);
+}
+.metier--elec .metier__icon {
+  background: linear-gradient(135deg, var(--red), var(--elec-orange));
+}
+.metier--gc .metier__icon {
+  background: linear-gradient(135deg, var(--blue), #8d99ae);
+}
+.metier__title {
+  position: relative;
+  margin-top: 26px;
+  overflow: hidden;
+  font-weight: 900;
+  font-size: clamp(60px, 10.5vw, 170px);
+  line-height: 0.92;
+  white-space: nowrap;
+  letter-spacing: -0.06em;
+  color: var(--blue);
+  padding-bottom: 0.06em;
+}
+.metier__title-inner {
+  display: inline-block;
+}
+.metier--eau .metier__title {
+  color: var(--eau);
+}
+.metier__tagline {
+  position: relative;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.metier__desc {
+  font-size: clamp(18px, 1.3vw, 22px);
+  line-height: 1.5;
+  color: var(--ink);
+}
+.metier__list-label {
+  margin-top: 36px;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.metier__list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+}
+.metier__list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+}
+.metier__list li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  flex: none;
+}
+.metier--eau .metier__list li::before {
+  background: var(--eau);
+}
+
+@media (max-width: 1080px) {
+  .metier__grid {
+    grid-template-columns: 1fr;
+  }
+  .metier {
+    min-height: auto;
+  }
+}
+@media (max-width: 640px) {
+  .metier__list {
+    grid-template-columns: 1fr;
+  }
+  .metiers__mode {
+    left: 16px;
+    bottom: 16px;
+    padding: 10px 14px;
+    font-size: 11px;
+  }
+}

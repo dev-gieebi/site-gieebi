@@ -1,0 +1,43 @@
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  background: var(--blue);
+  visibility: hidden;
+  transform: translateY(100%);
+  pointer-events: none;
+}
+.curtain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: var(--grid-step) var(--grid-step);
+}
+.curtain__logo {
+  position: relative;
+  width: 124px;
+  height: auto;
+  border-radius: 22px;
+  background: #fff;
+  padding: 10px;
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.35);
+}
+.curtain__name {
+  position: relative;
+  font-family: var(--font-brand);
+  font-weight: 400;
+  font-size: 28px;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+.curtain__name i {
+  font-style: normal;
+  color: var(--red);
+}

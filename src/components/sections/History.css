@@ -1,0 +1,215 @@
+.history {
+  position: relative;
+  padding-top: var(--section-y);
+  padding-bottom: clamp(60px, 8vw, 110px);
+  background: rgba(243, 245, 250, 0.72);
+  overflow: hidden;
+}
+.history.is-pinned {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: clamp(100px, 12vh, 140px);
+}
+.history__head {
+  margin-bottom: clamp(36px, 6vh, 70px);
+}
+/* Sans animation : défilement horizontal natif. */
+.history__viewport {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 16px;
+}
+.history.is-pinned .history__viewport {
+  overflow: visible;
+}
+.history__track {
+  position: relative;
+  width: max-content;
+  padding-inline: var(--gutter) 30vw;
+}
+.history__list {
+  display: flex;
+  gap: clamp(20px, 3vw, 48px);
+}
+.history__line {
+  position: absolute;
+  left: var(--gutter);
+  right: 0;
+  top: 10px;
+  height: 0;
+  border-top: 2px dashed rgba(31, 55, 146, 0.3);
+}
+.history__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -2px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--red));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.history:not(.is-pinned) .history__progress {
+  transform: none;
+}
+.history__step {
+  position: relative;
+  width: clamp(280px, 30vw, 400px);
+  padding-top: 46px;
+}
+.history__dot {
+  position: absolute;
+  top: 0;
+  left: 26px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow:
+    0 0 0 6px rgba(210, 57, 58, 0.15),
+    0 0 0 12px rgba(210, 57, 58, 0.06);
+}
+/* Carte cliquable (bouton) */
+.history__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: clamp(24px, 2.4vw, 34px);
+  min-height: 250px;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  /* « translate » (et non « transform ») : GSAP pilote déjà transform pour l'apparition. */
+  transition:
+    translate 0.4s var(--ease-out),
+    box-shadow 0.4s var(--ease-out);
+}
+.history__card:hover {
+  translate: 0 -6px;
+  box-shadow: 0 24px 50px -24px rgba(13, 22, 56, 0.35);
+}
+.history__card:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+.history__card .history__text {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.history__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.history__more svg {
+  transition: transform 0.3s var(--ease-out);
+}
+.history__card:hover .history__more svg {
+  transform: translate(3px, -3px);
+}
+
+/* Fenêtre de lecture */
+.history__dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100svh - 48px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 40px 90px -30px rgba(13, 22, 56, 0.55);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.history__dialog::backdrop {
+  background: rgba(13, 22, 56, 0.55);
+  backdrop-filter: blur(4px);
+}
+.history__dialog[open] {
+  animation: history-dialog-in 0.45s var(--ease-out);
+}
+@keyframes history-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+}
+.history__dialog-body {
+  position: relative;
+  padding: clamp(28px, 5vw, 48px);
+}
+.history__dialog-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(31, 55, 146, 0.08);
+  color: var(--blue);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.history__dialog-close:hover {
+  background: rgba(31, 55, 146, 0.16);
+}
+.history__dialog-text {
+  margin-top: 14px;
+  font-size: 18px;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+@media (prefers-reduced-motion: reduce) {
+  .history__dialog[open] {
+    animation: none;
+  }
+}
+.history__year {
+  font-weight: 900;
+  font-size: clamp(54px, 6vw, 88px);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  color: var(--blue);
+}
+.history__title {
+  margin-top: 20px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.history__text {
+  margin-top: 10px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .history__step {
+    width: 80vw;
+  }
+  .history__track {
+    padding-inline: var(--gutter) 10vw;
+  }
+}
