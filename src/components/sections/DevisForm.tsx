@@ -21,6 +21,11 @@ const schema = z.object({
     .string()
     .trim()
     .regex(/^[+()\d\s.-]{8,20}$/, F.errors.phone),
+  email: z
+    .string()
+    .trim()
+    .max(LIMITS.email, F.errors.email)
+    .regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, F.errors.email),
   subject: z.string().trim().min(3, F.errors.subject).max(LIMITS.subject, tooLong(LIMITS.subject)),
   message: z.string().trim().min(10, F.errors.message).max(LIMITS.message, tooLong(LIMITS.message)),
   "bot-field": z.string().optional(),
@@ -32,6 +37,9 @@ async function sendDevis(data: DevisData, captcha: string): Promise<void> {
   await sendMail("contact", {
     name: data.name,
     phone: data.phone,
+    email: data.email,
+    // « Répondre » dans la boîte mail écrit au visiteur (modèle EmailJS → Reply To = {{reply_to}}).
+    reply_to: data.email,
     subject: data.subject,
     message: data.message,
     // Jeton vérifié côté EmailJS (modèle → Settings → reCAPTCHA V2).
@@ -56,7 +64,7 @@ export function DevisForm() {
     formState: { errors, isSubmitting },
   } = useForm<DevisData>({
     resolver: zodResolver(schema),
-    defaultValues: { name: "", phone: "", subject: "", message: "", "bot-field": "" },
+    defaultValues: { name: "", phone: "", email: "", subject: "", message: "", "bot-field": "" },
   });
 
   const onSubmit = async (data: DevisData) => {
@@ -138,6 +146,22 @@ export function DevisForm() {
         {errors.phone && (
           <p className="field__error" id={`${id}-phone-err`}>
             {errors.phone.message}
+          </p>
+        )}
+      </div>
+
+      <div className="field field--full" data-field>
+        <label htmlFor={`${id}-email`}>{F.fields.email}</label>
+        <input
+          type="email"
+          autoComplete="email"
+          inputMode="email"
+          {...field("email")}
+          {...register("email")}
+        />
+        {errors.email && (
+          <p className="field__error" id={`${id}-email-err`}>
+            {errors.email.message}
           </p>
         )}
       </div>

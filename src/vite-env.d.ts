@@ -11,7 +11,7 @@ interface ImportMetaEnv {
   readonly VITE_EMAILJS_SERVICE_CONTACT?: string;
   /** Modèle EmailJS du formulaire de contact. */
   readonly VITE_EMAILJS_TEMPLATE_CONTACT?: string;
-  /** Service EmailJS relié à gieebigab.recrutement@gmail.com. */
+  /** Service EmailJS relié à recrutement@gieebi.com. */
   readonly VITE_EMAILJS_SERVICE_RECRUTEMENT?: string;
   /** Modèle EmailJS du formulaire emploi / stage (avec pièce jointe « cv »). */
   readonly VITE_EMAILJS_TEMPLATE_RECRUTEMENT?: string;

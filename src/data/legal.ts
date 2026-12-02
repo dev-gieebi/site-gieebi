@@ -29,7 +29,7 @@ export interface LegalDoc {
 }
 
 const CONTACT_RGPD = "gieebi.contact@gmail.com";
-const RECRUTEMENT = "gieebigab.recrutement@gmail.com";
+const RECRUTEMENT = "recrutement@gieebi.com";
 const PHONE = "011 74 39 48";
 const UPDATED = "2 décembre 2026";
 

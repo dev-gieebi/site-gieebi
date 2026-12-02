@@ -227,6 +227,7 @@ export const CONTACT = {
     fields: {
       name: "Nom et prénom",
       phone: "Téléphone",
+      email: "E-mail",
       subject: "Objet de votre demande",
       message: "Description du projet",
     },
@@ -238,6 +239,7 @@ export const CONTACT = {
     errors: {
       name: "Indiquez votre nom (2 caractères minimum).",
       phone: "Indiquez un numéro de téléphone valide.",
+      email: "Indiquez une adresse e-mail valide.",
       subject: "Indiquez l'objet de votre demande (3 caractères minimum).",
       message: "Décrivez votre projet en quelques mots (10 caractères minimum).",
       captcha: "Cochez la case « Je ne suis pas un robot ».",
@@ -273,7 +275,7 @@ export const CONTACT = {
     successTitle: "Candidature envoyée",
     success:
       "Merci ! Votre candidature a bien été transmise. Nous revenons vers vous dans les meilleurs délais.",
-    error: "L'envoi n'a pas abouti. Vous pouvez réessayer ou écrire à gieebigab.recrutement@gmail.com.",
+    error: "L'envoi n'a pas abouti. Vous pouvez réessayer ou écrire à recrutement@gieebi.com.",
     errors: {
       name: "Indiquez votre nom (2 caractères minimum).",
       email: "Indiquez une adresse e-mail valide.",

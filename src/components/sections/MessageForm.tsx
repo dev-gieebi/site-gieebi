@@ -53,7 +53,7 @@ async function sendMessage(data: MessageData, form: HTMLFormElement): Promise<vo
   await sendMailForm("recrutement", form);
 }
 
-/** Formulaire emploi / stage (envoi EmailJS vers gieebigab.recrutement@gmail.com, avec le CV joint). */
+/** Formulaire emploi / stage (envoi EmailJS vers recrutement@gieebi.com, avec le CV joint). */
 export function MessageForm() {
   const id = useId();
   const root = useRef<HTMLDivElement>(null);

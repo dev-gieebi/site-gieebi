@@ -3,7 +3,7 @@ import emailjs from "@emailjs/browser";
 /**
  * Envoi des formulaires via EmailJS.
  *  - contact     → gieebi.contact@gmail.com
- *  - recrutement → gieebigab.recrutement@gmail.com
+ *  - recrutement → recrutement@gieebi.com
  * Les identifiants sont lus dans les variables d'environnement (.env).
  * Dans chaque modèle EmailJS, mettre « To Email » = {{to_email}} (ou l'adresse en dur).
  */
@@ -16,7 +16,7 @@ export const MAIL = {
     templateId: env.VITE_EMAILJS_TEMPLATE_CONTACT,
   },
   recrutement: {
-    to: "gieebigab.recrutement@gmail.com",
+    to: "recrutement@gieebi.com",
     serviceId: env.VITE_EMAILJS_SERVICE_RECRUTEMENT,
     templateId: env.VITE_EMAILJS_TEMPLATE_RECRUTEMENT,
   },
