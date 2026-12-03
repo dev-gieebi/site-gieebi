@@ -14,7 +14,14 @@ import { Check } from "../ui/Icons";
 import { Recaptcha, type RecaptchaHandle } from "../ui/Recaptcha";
 
 const M = CONTACT.message;
-const MAX_SIZE = 5 * 1024 * 1024;
+/**
+ * Taille maximale du CV, en Ko. Elle doit correspondre au plan EmailJS
+ * (Personal : 500 Ko, Professional : 2 048 Ko) — sinon EmailJS refuse l'envoi.
+ */
+const MAX_KB = Number(import.meta.env.VITE_CV_MAX_KB) || 500;
+const MAX_SIZE = MAX_KB * 1024;
+const MAX_LABEL = MAX_KB >= 1024 ? `${+(MAX_KB / 1024).toFixed(1)} Mo` : `${MAX_KB} Ko`;
+const withMax = (s: string) => s.replace("{max}", MAX_LABEL);
 
 const schema = z
   .object({
@@ -43,17 +50,18 @@ const schema = z
     }
     if (!/\.(pdf|docx?)$/i.test(file.name))
       ctx.addIssue({ code: "custom", path: ["cv"], message: M.errors.fileType });
-    else if (file.size > MAX_SIZE) ctx.addIssue({ code: "custom", path: ["cv"], message: M.errors.fileSize });
+    else if (file.size > MAX_SIZE)
+      ctx.addIssue({ code: "custom", path: ["cv"], message: withMax(M.errors.fileSize) });
   });
 type MessageData = z.infer<typeof schema>;
 
 async function sendMessage(data: MessageData, form: HTMLFormElement): Promise<void> {
   if (data["bot-field"]) return; // pot de miel anti-robots
   // sendForm envoie tous les champs nommés du formulaire, y compris le fichier « cv » (pièce jointe EmailJS).
-  await sendMailForm("recrutement", form);
+  await sendMailForm("candidature", form);
 }
 
-/** Formulaire emploi / stage (envoi EmailJS vers recrutement@gieebi.com, avec le CV joint). */
+/** Formulaire emploi / stage (envoi EmailJS vers gieebi.contact@gmail.com, avec le CV joint). */
 export function MessageForm() {
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
@@ -109,10 +117,10 @@ export function MessageForm() {
     try {
       const form = event?.target as HTMLFormElement | undefined;
       if (!form) throw new Error("Formulaire introuvable");
-      if (cooldownLeft("recrutement") > 0) throw new Error("Envoi trop rapproché");
+      if (cooldownLeft("candidature") > 0) throw new Error("Envoi trop rapproché");
       await sendMessage(data, form);
-      startCooldown("recrutement");
-      track("form_submit", { form: "recrutement", subject: data.subject });
+      startCooldown("candidature");
+      track("form_submit", { form: "candidature", subject: data.subject });
       setStatus("success");
       reset();
       requestAnimationFrame(() => {
@@ -169,7 +177,7 @@ export function MessageForm() {
             Ne pas remplir <input tabIndex={-1} autoComplete="off" {...register("bot-field")} />
           </label>
         </p>
-        <input type="hidden" name="to_email" value={MAIL.recrutement.to} />
+        <input type="hidden" name="to_email" value={MAIL.to} />
 
         <div className="field" data-field>
           <label htmlFor={`${id}-name`}>{M.fields.name}</label>
@@ -215,7 +223,7 @@ export function MessageForm() {
         {needsFile && (
           <div className="field field--full file-field">
             <span className="file-field__label" id={`${id}-cv-label`}>
-              {M.fields.file}
+              {withMax(M.fields.file)}
             </span>
             <label className="file-drop" htmlFor={`${id}-cv`}>
               <input

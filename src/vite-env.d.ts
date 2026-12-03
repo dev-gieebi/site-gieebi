@@ -9,12 +9,10 @@ interface ImportMetaEnv {
   readonly VITE_EMAILJS_PUBLIC_KEY?: string;
   /** Service EmailJS relié à gieebi.contact@gmail.com. */
   readonly VITE_EMAILJS_SERVICE_CONTACT?: string;
-  /** Modèle EmailJS du formulaire de contact. */
+  /** Modèle EmailJS commun aux deux formulaires (contact et candidature, avec pièce jointe « cv »). */
   readonly VITE_EMAILJS_TEMPLATE_CONTACT?: string;
-  /** Service EmailJS relié à recrutement@gieebi.com. */
-  readonly VITE_EMAILJS_SERVICE_RECRUTEMENT?: string;
-  /** Modèle EmailJS du formulaire emploi / stage (avec pièce jointe « cv »). */
-  readonly VITE_EMAILJS_TEMPLATE_RECRUTEMENT?: string;
+  /** Taille max. du CV en Ko, selon le plan EmailJS (Personal : 500, Professional : 2048). Défaut : 500. */
+  readonly VITE_CV_MAX_KB?: string;
 }
 
 interface ImportMeta {

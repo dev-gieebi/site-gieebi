@@ -253,7 +253,12 @@
   margin-bottom: 34px;
 }
 
-/* Bouton de bascule : propose toujours l'autre formulaire. */
+/* Deux boutons distincts : « Nous contacter » (goutte) et « Rejoignez-nous » (poutre). */
+.forms__switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
 .forms__switch {
   display: inline-flex;
   align-items: center;
@@ -268,18 +273,35 @@
   transition:
     background 0.5s var(--ease-out),
     box-shadow 0.5s var(--ease-out),
-    transform 0.4s var(--ease-out);
+    transform 0.4s var(--ease-out),
+    opacity 0.4s var(--ease-out),
+    filter 0.4s var(--ease-out);
 }
-.forms__switch--to-contact {
+.forms__switch--contact {
   background: linear-gradient(135deg, var(--gold-light), var(--gold) 45%, var(--gold-dark));
   color: #3a2a02;
   box-shadow: 0 16px 34px -16px rgba(169, 122, 12, 0.8);
 }
-.forms__switch--to-devis {
+.forms__switch--devis {
   background: linear-gradient(135deg, #4fb3ff, var(--eau) 55%, var(--blue));
 }
 .forms__switch:hover {
   transform: translateY(-2px);
+}
+/* Le bouton du formulaire affiché est mis en avant, l'autre reste cliquable mais en retrait. */
+.forms__switch[aria-pressed="false"] {
+  opacity: 0.72;
+  filter: saturate(0.75);
+  box-shadow: none;
+}
+.forms__switch[aria-pressed="false"]:hover {
+  opacity: 1;
+  filter: none;
+}
+.forms__switch[aria-pressed="true"] {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  cursor: default;
 }
 .forms__switch-icon {
   width: 44px;
@@ -291,7 +313,10 @@
   color: var(--blue);
   flex: none;
 }
-.forms__switch--to-contact .forms__switch-icon {
+.forms__switch--contact[aria-pressed="true"] {
+  outline-color: var(--gold-dark);
+}
+.forms__switch--contact .forms__switch-icon {
   color: var(--gold-dark);
 }
 .forms__switch-text {
@@ -534,6 +559,7 @@
   }
   .forms__switch-wrap {
     display: block;
+    width: 100%;
   }
   .forms__switch-arrows {
     margin-left: auto;

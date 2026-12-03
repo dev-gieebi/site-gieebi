@@ -29,7 +29,6 @@ export interface LegalDoc {
 }
 
 const CONTACT_RGPD = "gieebi.contact@gmail.com";
-const RECRUTEMENT = "recrutement@gieebi.com";
 const PHONE = "011 74 39 48";
 const UPDATED = "2 décembre 2026";
 
@@ -166,7 +165,7 @@ export const PRIVACY: LegalDoc = {
       id: "exercice",
       title: "8. Exercer vos droits",
       blocks: [
-        `Écrivez à ${CONTACT_RGPD} (ou à ${RECRUTEMENT} pour une candidature) en précisant votre demande. Nous répondons dans un délai d'un mois. Une pièce d'identité peut être demandée en cas de doute raisonnable sur votre identité.`,
+        `Écrivez à ${CONTACT_RGPD} (y compris pour une candidature) en précisant votre demande. Nous répondons dans un délai d'un mois. Une pièce d'identité peut être demandée en cas de doute raisonnable sur votre identité.`,
         "Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la Commission nationale pour la protection des données à caractère personnel (CNPDCP) au Gabon, ou l'autorité de protection des données de votre pays de résidence dans l'Union européenne (en France : la CNIL).",
       ],
     },

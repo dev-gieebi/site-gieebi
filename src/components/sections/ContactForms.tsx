@@ -10,7 +10,7 @@ type Mode = "devis" | "contact";
 const S = CONTACT.switcher;
 
 /**
- * Deux formulaires, un seul bouton de bascule (qui propose toujours l'autre formulaire) :
+ * Deux formulaires, deux boutons distincts (« Nous contacter » et « Rejoignez-nous ») :
  *  - devis   : apparition « goutte d'eau » (chute, éclaboussure, ondes, ouverture en cercle) ;
  *  - contact : apparition « poutre en or » (poutre dorée suspendue qui se balance puis déroule le formulaire).
  * Ancre /contact#contact-general : ouvre directement le formulaire de contact.
@@ -26,9 +26,8 @@ export function ContactForms() {
     if (window.location.hash === "#contact-general") setMode("contact");
   }, []);
 
-  const toggle = () => {
-    if (busy.current) return;
-    const next: Mode = mode === "devis" ? "contact" : "devis";
+  const show = (next: Mode) => {
+    if (busy.current || next === mode) return;
     const el = root.current;
     if (!el || prefersReducedMotion()) {
       setMode(next);
@@ -51,7 +50,11 @@ export function ContactForms() {
         { autoAlpha: 0, y: -12, stagger: 0.04, duration: 0.25, ease: "power2.in" },
         0,
       )
-      .to(q(".forms__switch-label"), { yPercent: -120, autoAlpha: 0, duration: 0.25, ease: "power2.in" }, 0);
+      .to(
+        q(`.forms__switch--${next} .forms__switch-label`),
+        { yPercent: -120, autoAlpha: 0, duration: 0.25, ease: "power2.in" },
+        0,
+      );
   };
 
   // Entrée du formulaire affiché (après chaque bascule).
@@ -79,7 +82,7 @@ export function ContactForms() {
         { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.6, ease: "expo.out", delay: 0.15 },
       );
       gsap.fromTo(
-        q(".forms__switch-label"),
+        q(`.forms__switch--${mode} .forms__switch-label`),
         { yPercent: 120, autoAlpha: 0 },
         { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: "back.out(2)" },
       );
@@ -152,7 +155,19 @@ export function ContactForms() {
   );
 
   const intro = mode === "devis" ? CONTACT.form : CONTACT.message;
-  const label = mode === "devis" ? S.toContact : S.toDevis;
+
+  const arrows = (
+    <svg className="forms__switch-arrows" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path
+        d="M4 8h14l-3-3M20 16H6l3 3"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
 
   return (
     <section
@@ -179,18 +194,45 @@ export function ContactForms() {
             <p className="section-text">{intro.text}</p>
           </div>
 
-          <Magnetic className="forms__switch-wrap">
-            <button
-              type="button"
-              className={`forms__switch forms__switch--to-${mode === "devis" ? "contact" : "devis"}`}
-              onClick={toggle}
-              aria-controls="forms-stage"
-              title={S.hint}
-              data-no-strike
-            >
-              <span className="forms__switch-icon" aria-hidden="true">
-                {mode === "devis" ? (
-                  // Poutre (vers le contact)
+          <div className="forms__switches" role="group" aria-label={S.hint}>
+            <Magnetic className="forms__switch-wrap">
+              <button
+                type="button"
+                className="forms__switch forms__switch--devis"
+                onClick={() => show("devis")}
+                aria-controls="forms-stage"
+                aria-pressed={mode === "devis"}
+                data-no-strike
+              >
+                <span className="forms__switch-icon" aria-hidden="true">
+                  {/* Goutte (formulaire « Nous contacter ») */}
+                  <svg viewBox="0 0 24 24" width="22" height="22">
+                    <path
+                      d="M12 3s-6 6.6-6 11a6 6 0 0 0 12 0c0-4.4-6-11-6-11z"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    />
+                  </svg>
+                </span>
+                <span className="forms__switch-text">
+                  <span className="forms__switch-label">{S.toDevis}</span>
+                </span>
+                {arrows}
+              </button>
+            </Magnetic>
+
+            <Magnetic className="forms__switch-wrap">
+              <button
+                type="button"
+                className="forms__switch forms__switch--contact"
+                onClick={() => show("contact")}
+                aria-controls="forms-stage"
+                aria-pressed={mode === "contact"}
+                data-no-strike
+              >
+                <span className="forms__switch-icon" aria-hidden="true">
+                  {/* Poutre (formulaire « Rejoignez-nous ») */}
                   <svg viewBox="0 0 24 24" width="22" height="22">
                     <path
                       d="M3 7h18M3 17h18M12 7v10M6 7v0M18 17v0"
@@ -200,39 +242,14 @@ export function ContactForms() {
                       strokeLinecap="round"
                     />
                   </svg>
-                ) : (
-                  // Goutte (vers le devis)
-                  <svg viewBox="0 0 24 24" width="22" height="22">
-                    <path
-                      d="M12 3s-6 6.6-6 11a6 6 0 0 0 12 0c0-4.4-6-11-6-11z"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                    />
-                  </svg>
-                )}
-              </span>
-              <span className="forms__switch-text">
-                <span className="forms__switch-label">{label}</span>
-              </span>
-              <svg
-                className="forms__switch-arrows"
-                viewBox="0 0 24 24"
-                width="18"
-                height="18"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4 8h14l-3-3M20 16H6l3 3"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
-          </Magnetic>
+                </span>
+                <span className="forms__switch-text">
+                  <span className="forms__switch-label">{S.toContact}</span>
+                </span>
+                {arrows}
+              </button>
+            </Magnetic>
+          </div>
         </div>
 
         <div id="forms-stage" className="forms__stage">

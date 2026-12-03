@@ -33,15 +33,16 @@ dans **`build/client/`** : une page HTML par route (`index.html`, `services/inde
 
 ### Formulaires (page Contact)
 
-La page Contact propose **deux formulaires**, avec un seul bouton qui bascule de l'un à l'autre
-(il propose toujours l'autre formulaire) :
+La page Contact propose **deux formulaires**, chacun avec son bouton (« Nous contacter » et
+« Rejoignez-nous »). Les deux sont envoyés par EmailJS vers **gieebi.contact@gmail.com**
+(`VITE_EMAILJS_SERVICE_CONTACT` / `VITE_EMAILJS_TEMPLATE_CONTACT`) :
 
 | Formulaire | Champs | Apparition |
 |---|---|---|
 | `devis` (« Nous écrire ») | nom, téléphone, objet de la demande (saisie libre), description | goutte d'eau |
 | `contact` (« Rejoignez nos équipes ») | nom, e-mail, téléphone (facultatif), objet (demande d'emploi ou de stage), présentation, **CV** | poutre en or |
 
-Dans le formulaire `contact`, le champ CV (PDF ou Word, 5 Mo maximum) apparaît dès que l'objet est
+Dans le formulaire `contact`, le champ CV (PDF ou Word, taille max. réglée par `VITE_CV_MAX_KB` selon le plan EmailJS — le plan gratuit n'accepte pas de pièce jointe) apparaît dès que l'objet est
 choisi (**demande d'emploi** ou **demande de stage**) et il est obligatoire. Les objets et les
 textes se règlent dans `CONTACT.message` (`src/data/site.ts`). L'adresse `/contact#contact-general`
 ouvre directement le formulaire de contact ; `/contact#devis` ouvre le devis.

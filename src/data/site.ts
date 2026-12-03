@@ -262,7 +262,8 @@ export const CONTACT = {
       phone: "Téléphone (facultatif)",
       subject: "Objet de votre demande",
       message: "Présentez-vous en quelques lignes",
-      file: "Votre CV ou document (PDF, Word — 5 Mo max.)",
+      /** {max} est remplacé par la limite réglée dans VITE_CV_MAX_KB. */
+      file: "Votre CV ou document (PDF, Word — {max} max.)",
     },
     subjects: ["Demande d'emploi", "Demande de stage"],
     subjectPlaceholder: "Veuillez sélectionner",
@@ -275,7 +276,7 @@ export const CONTACT = {
     successTitle: "Candidature envoyée",
     success:
       "Merci ! Votre candidature a bien été transmise. Nous revenons vers vous dans les meilleurs délais.",
-    error: "L'envoi n'a pas abouti. Vous pouvez réessayer ou écrire à recrutement@gieebi.com.",
+    error: "L'envoi n'a pas abouti. Vous pouvez réessayer ou écrire à gieebi.contact@gmail.com.",
     errors: {
       name: "Indiquez votre nom (2 caractères minimum).",
       email: "Indiquez une adresse e-mail valide.",
@@ -284,7 +285,7 @@ export const CONTACT = {
       message: "Écrivez votre message (10 caractères minimum).",
       fileRequired: "Joignez votre CV ou un document (PDF ou Word).",
       fileType: "Format accepté : PDF ou Word (.pdf, .doc, .docx).",
-      fileSize: "Le fichier dépasse 5 Mo.",
+      fileSize: "Le fichier dépasse {max}. Enregistrez votre CV en PDF plus léger, puis réessayez.",
       captcha: "Cochez la case « Je ne suis pas un robot ».",
     },
   },
