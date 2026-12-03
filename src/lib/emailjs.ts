@@ -15,6 +15,11 @@ export const MAIL = {
   templateId: env.VITE_EMAILJS_TEMPLATE_CONTACT,
 } as const;
 
+/** Date et heure d'envoi, lisibles dans le mail ({{time}}). */
+export function sendTime(): string {
+  return new Date().toLocaleString("fr-FR", { dateStyle: "full", timeStyle: "short" });
+}
+
 /** Nom du formulaire, utilisé uniquement pour les messages d'erreur dans la console. */
 type Channel = "contact" | "candidature";
 

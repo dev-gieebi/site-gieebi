@@ -277,6 +277,8 @@ export const CONTACT = {
     success:
       "Merci ! Votre candidature a bien été transmise. Nous revenons vers vous dans les meilleurs délais.",
     error: "L'envoi n'a pas abouti. Vous pouvez réessayer ou écrire à gieebi.contact@gmail.com.",
+    errorTooBig:
+      "Votre document n'a pas pu être transmis. Envoyez votre candidature et votre CV directement à gieebi.contact@gmail.com.",
     errors: {
       name: "Indiquez votre nom (2 caractères minimum).",
       email: "Indiquez une adresse e-mail valide.",

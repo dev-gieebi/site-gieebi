@@ -5,7 +5,7 @@ import { z } from "zod";
 import { CONTACT } from "../../data/site";
 import { gsap, prefersReducedMotion } from "../../lib/gsap";
 import { track } from "../../lib/analytics";
-import { sendMail } from "../../lib/emailjs";
+import { sendMail, sendTime } from "../../lib/emailjs";
 import { cooldownLeft, LIMITS, startCooldown, tooLong } from "../../lib/formGuard";
 import { useHydrated } from "../../lib/useHydrated";
 import { useStorm } from "../../lib/storm";
@@ -35,8 +35,11 @@ type DevisData = z.infer<typeof schema>;
 async function sendDevis(data: DevisData, captcha: string): Promise<void> {
   if (data["bot-field"]) return; // pot de miel anti-robots
   await sendMail("contact", {
+    form_type: "Demande de contact / devis",
+    time: sendTime(),
     name: data.name,
     phone: data.phone,
+    telephone: data.phone,
     email: data.email,
     // « Répondre » dans la boîte mail écrit au visiteur (modèle EmailJS → Reply To = {{reply_to}}).
     reply_to: data.email,

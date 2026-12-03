@@ -5,7 +5,7 @@ import { z } from "zod";
 import { CONTACT } from "../../data/site";
 import { gsap, MQ, prefersReducedMotion, useGSAP } from "../../lib/gsap";
 import { track } from "../../lib/analytics";
-import { MAIL, sendMailForm } from "../../lib/emailjs";
+import { MAIL, sendMailForm, sendTime } from "../../lib/emailjs";
 import { cooldownLeft, LIMITS, startCooldown, tooLong } from "../../lib/formGuard";
 import { useHydrated } from "../../lib/useHydrated";
 import { useStorm } from "../../lib/storm";
@@ -57,6 +57,14 @@ type MessageData = z.infer<typeof schema>;
 
 async function sendMessage(data: MessageData, form: HTMLFormElement): Promise<void> {
   if (data["bot-field"]) return; // pot de miel anti-robots
+  // Champs cachés lus par le modèle EmailJS : date, numéro (même vide) et adresse de réponse.
+  const set = (name: string, value: string) => {
+    const input = form.elements.namedItem(name);
+    if (input instanceof HTMLInputElement) input.value = value;
+  };
+  set("time", sendTime());
+  set("telephone", data.phone || "Non renseigné");
+  set("reply_to", data.email);
   // sendForm envoie tous les champs nommés du formulaire, y compris le fichier « cv » (pièce jointe EmailJS).
   await sendMailForm("candidature", form);
 }
@@ -66,6 +74,7 @@ export function MessageForm() {
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [tooBig, setTooBig] = useState(false);
   const successRef = useRef<HTMLDivElement>(null);
   const storm = useStorm();
   const captchaRef = useRef<RecaptchaHandle>(null);
@@ -132,7 +141,9 @@ export function MessageForm() {
           storm.strikeElement(el.querySelector(".devis__check"), { intensity: 1.2, mode: "gc" });
         }
       });
-    } catch {
+    } catch (err) {
+      // 413 : EmailJS refuse la taille de l'envoi (pièce jointe non déclarée dans le modèle ou plan insuffisant).
+      setTooBig((err as { status?: number })?.status === 413);
       setStatus("error");
       captchaRef.current?.reset(); // un jeton reCAPTCHA ne sert qu'une fois
     }
@@ -178,6 +189,10 @@ export function MessageForm() {
           </label>
         </p>
         <input type="hidden" name="to_email" value={MAIL.to} />
+        <input type="hidden" name="form_type" value="Candidature (emploi / stage)" />
+        <input type="hidden" name="time" defaultValue="" />
+        <input type="hidden" name="telephone" defaultValue="" />
+        <input type="hidden" name="reply_to" defaultValue="" />
 
         <div className="field" data-field>
           <label htmlFor={`${id}-name`}>{M.fields.name}</label>
@@ -265,7 +280,7 @@ export function MessageForm() {
 
         {status === "error" && (
           <p className="devis__error field--full" role="alert">
-            {M.error}
+            {tooBig ? M.errorTooBig : M.error}
           </p>
         )}
 
